@@ -3,6 +3,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let L=localStorage.getItem('lang')==='en'?'en':'ar';
 const t=o=>o[L];
+// Phones and slow or data-saving connections get the smaller files in media/s.
+const net=navigator.connection||{},phone=Math.min(screen.width,screen.height)<=500;
+const light=phone||net.saveData||(net.downlink&&net.downlink<3)||/2g|3g/.test(net.effectiveType||'');
+const src=f=>`media/${light?'s/':''}${f}.mp4`;
 
 // k: t = travel, a = ads, q = Quran. Each language: title, what it is, what Ahmed did.
 const works={
@@ -95,7 +99,7 @@ function draw(grow){
 }
 
 // Opening
-const hero=$('#hero');let last=-1;
+const hero=$('#hero');hero.src=phone&&innerHeight>innerWidth?'media/s/hero-tall.mp4':src('hero');let last=-1;
 function label(){
  let s=hero.currentTime,i=0;while(i<reel.length-1&&s>=reel[i][0])s-=reel[i++][0];
  if(i===last)return;last=i;const[,a,e,id]=reel[i];
@@ -126,7 +130,7 @@ $('.filter').onclick=e=>{const b=e.target.closest('button');if(b)setFilter(b.dat
 
 // Maps
 const map=$('#map');let mapSeen=false;
-function showMap(i,go=true){mapNow=i;const m=maps[i][0];map.poster=`media/map-${m}.jpg`;map.src=`media/map-${m}.mp4`;$$('#maplist button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(go)map.play().catch(()=>{})}
+function showMap(i,go=true){mapNow=i;const m=maps[i][0];map.poster=`media/map-${m}.jpg`;map.src=src('map-'+m);$$('#maplist button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(go)map.play().catch(()=>{})}
 map.onended=()=>{if(!still)showMap((mapNow+1)%maps.length)};
 $('#maplist').onclick=e=>{const b=e.target.closest('button');if(b)showMap(+b.dataset.map)};
 new IntersectionObserver(([e])=>{if($('#player').open)return;if(e.isIntersecting){if(!mapSeen){mapSeen=true;showMap(mapNow,!still)}else if(!still)map.play().catch(()=>{})}else map.pause()},{threshold:.25}).observe(map);
@@ -168,7 +172,7 @@ new IntersectionObserver(([e],o)=>{
 const dlg=$('#player'),pv=$('#player video');
 function open(id){
  const w=works[id],[a,b,c]=t(w);hero.pause();map.pause();
- pv.poster=`media/${id}.jpg`;pv.src=`media/${id}.mp4`;$('#player h3').textContent=a;shown=id;links();$('#player p').textContent=[b,c].filter(Boolean).join(L==='ar'?'، ':', ');
+ pv.poster=`media/${id}.jpg`;pv.src=src(id);$('#player h3').textContent=a;shown=id;links();$('#player p').textContent=[b,c].filter(Boolean).join(L==='ar'?'، ':', ');
  const y=$('#full');y.hidden=!w.yt;if(w.yt)y.href='https://youtu.be/'+w.yt;
  dlg.showModal();pv.play().catch(()=>{});
 }
