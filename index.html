@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أحمد ناصر، مونتير</title>
+<meta name="description" content="أحمد ناصر، مونتير ومهندس صوت: أفلام سفر وإعلانات. Ahmed Nasser, video editor and audio engineer.">
+<meta name="theme-color" content="#08131c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="media/hero.jpg">
+</head>
+<body>
+<a class="skip" href="#work" data-ar="إلى الأعمال" data-en="Skip to work"></a>
+
+<header class="hero">
+  <video id="hero" src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <nav>
+    <a href="#work" data-ar="الأعمال" data-en="Work"></a>
+    <a href="#channel" data-ar="القناة" data-en="Channel"></a>
+    <a href="#inside" data-ar="التايم لاين" data-en="Timeline"></a>
+    <a href="#maps" data-ar="الخرائط" data-en="Maps"></a>
+    <a href="#me" data-ar="عنّي" data-en="About"></a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact"></a>
+    <span class="gap"></span>
+    <button id="lang" type="button"></button>
+    <a class="wa strong" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp"></a>
+  </nav>
+  <h1 id="name"><span aria-hidden="true"></span></h1>
+  <div class="now">
+    <button id="nowbtn" type="button"><span class="tag" id="nowtag"><b></b><i></i></span><span id="nowhint"></span></button>
+    <div class="pitch">
+      <p><strong data-ar="مونتير أفلام سفر وإعلانات" data-en="Editor of travel films and ads"></strong></p>
+      <p data-ar="ترسل اللقطات أو الفكرة، وأعيدها فيديو جاهزًا للنشر." data-en="Send me the footage or the idea. You get back a video ready to publish."></p>
+      <p><a href="#channel" data-ar="قناة أعمل عليها: من 170 إلى &#x2066;11,698&#x2069; مشتركًا" data-en="A channel I edit: from 170 to 11,698 subscribers"></a></p>
+    </div>
+    <button id="pause" type="button"></button>
+  </div>
+</header>
+
+<main>
+<section id="work" aria-labelledby="hw">
+  <div class="bar">
+    <h2 id="hw" data-ar="الأعمال" data-en="Work"></h2>
+    <div class="filter" role="group">
+      <button type="button" data-f="" aria-pressed="true" data-ar="الكل" data-en="All"></button>
+      <button type="button" data-f="t" aria-pressed="false" data-ar="سفر ويوتيوب" data-en="Travel and YouTube"></button>
+      <button type="button" data-f="a" aria-pressed="false" data-ar="إعلانات وموشن" data-en="Ads and motion"></button>
+      <button type="button" data-f="q" aria-pressed="false" data-ar="تلاوات القرآن" data-en="Quran"></button>
+    </div>
+  </div>
+  <div id="wall"></div>
+</section>
+
+<section id="channel" aria-labelledby="hc">
+  <h2 id="hc" data-ar="3 آلاف مشاهدة في سبتمبر، و50 ألفًا في أكتوبر." data-en="3 thousand views in September, 50 thousand in October."></h2>
+  <p class="lead" data-ar="بدأت المونتاج لقناة يوسف أحمد الملحم في أكتوبر 2025، وكان فيها 170 مشتركًا. اليوم فيها &#x2066;11,698&#x2069; مشتركًا، و&#x2066;1.42&#x2069; مليون مشاهدة، و228 ألف ساعة مشاهدة. الرحلات والقصص ليوسف، والمونتاج والخرائط والصوت عليّ." data-en="I started editing Yousef Ahmed Almulhim's channel in October 2025, when it had 170 subscribers. It now has 11,698, with 1.42 million views and 228 thousand watch hours. The journeys and stories are Yousef's. The edit, maps and sound are mine."></p>
+  <figure>
+    <div class="shotwrap"><img src="media/studio.png" width="1568" height="751" loading="lazy" data-alt-ar="رسم المشاهدات اليومية للقناة في استوديو يوتيوب: شبه صفر حتى سبتمبر 2025، ثم ارتفاع من أكتوبر 2025 حتى ديسمبر 2026" data-alt-en="Daily channel views in YouTube Studio: near zero until September 2025, then rising from October 2025 to December 2026">
+    <span class="pin"><span class="tag"><b>بدأنا هنا</b><i>OCT 2025</i></span></span></div>
+    <figcaption data-ar="لقطة من استوديو يوتيوب، 28 ديسمبر 2026. الزمن من اليمين إلى اليسار." data-en="YouTube Studio, 28 December 2026. Time runs from right to left."></figcaption>
+  </figure>
+  <table><thead><tr><th data-ar="الحلقة" data-en="Episode"></th><th data-ar="المدة" data-en="Length"></th><th data-ar="المشاهدات" data-en="Views"></th></tr></thead><tbody id="eps"></tbody></table>
+</section>
+
+<section id="inside" aria-labelledby="hi">
+  <div class="top">
+    <div>
+      <h2 id="hi" data-ar="85 دقيقة على الشاشة، خلفها &#x2066;1,068&#x2069; قطعة على التايم لاين" data-en="85 minutes on screen, 1,068 pieces on the timeline"></h2>
+      <p data-ar="هذا تايم لاين حلقة كندا، مرسوم من ملف بريمير نفسه: 424 مقطعًا من 5 كاميرات، و6 طبقات صورة، و25 طبقة صوت." data-en="This is the Canada episode, drawn from the Premiere project itself: 424 clips from 5 cameras, 6 video tracks and 25 audio tracks."></p>
+    </div>
+    <div class="monitor"><div id="frame"></div><output id="tc" dir="ltr"></output></div>
+  </div>
+  <div class="tl" dir="ltr">
+    <canvas id="tl" aria-hidden="true"></canvas>
+    <div class="open"><span class="tag"><b>أول 63 ثانية</b><i>OPENING</i></span>
+      <p data-ar="139 قطعة صوت قبل أن تبدأ الحلقة. يوتيوب يقيس كم مشاهدًا بقي بعد أول 30 ثانية، ومن يخرج هنا لن يرى الباقي." data-en="139 pieces of sound before the episode starts. YouTube measures how many viewers are left after 30 seconds, and whoever leaves here never sees the rest."></p></div>
+    <span id="head"></span>
+    <input id="scrub" type="range" min="0" max="5133" value="3000" data-label-ar="تحرّك في التايم لاين" data-label-en="Move along the timeline">
+  </div>
+  <p class="hint" data-ar="حرّك المؤشر أو إصبعك على التايم لاين" data-en="Move across the timeline to see the episode"></p>
+  <div class="notes">
+    <h3 data-ar="27 ملاحظة من صاحب القناة، أُغلقت كلها في 3 أيام" data-en="27 notes from the channel owner, all closed in 3 days"></h3>
+    <dl>
+      <dt data-ar="12 ديسمبر" data-en="12 December"></dt><dd data-ar="بدأ المونتاج" data-en="The edit begins"></dd>
+      <dt data-ar="21 ديسمبر" data-en="21 December"></dt><dd data-ar="أول نسخة كاملة، وأول دفعة ملاحظات" data-en="First full cut, first batch of notes"></dd>
+      <dt data-ar="22 ديسمبر" data-en="22 December"></dt><dd data-ar="الدفعة الثانية والأخيرة" data-en="Second and last batch"></dd>
+      <dt data-ar="23 ديسمبر" data-en="23 December"></dt><dd data-ar="كل الملاحظات مغلقة" data-en="Every note closed"></dd>
+    </dl>
+  </div>
+</section>
+
+<section id="maps" aria-labelledby="hm">
+  <video id="map" muted playsinline preload="none" poster="media/map-canada.jpg" aria-hidden="true"></video>
+  <div class="mapui">
+    <h2 id="hm" data-ar="وللحلقة نفسها 17 خريطة متحركة" data-en="And 17 animated maps for the same episode"></h2>
+    <div id="maplist" role="group"></div>
+  </div>
+</section>
+
+<section id="me" aria-labelledby="ha">
+  <div class="who">
+    <img src="media/ahmed.png" width="1080" height="1080" loading="lazy" data-alt-ar="أحمد ناصر" data-alt-en="Ahmed Nasser">
+    <span class="pin"><span class="tag"><b>أحمد ناصر</b><i>AHMED NASSER</i></span></span>
+  </div>
+  <div class="bio">
+    <h2 id="ha" data-ar="مونتير ومهندس صوت ومصمم موشن، في شخص واحد" data-en="Editor, audio engineer and motion designer in one person"></h2>
+    <p data-ar="لا تحتاج أن توزّع الفيديو على ثلاثة أشخاص وتنسّق بينهم. أستلم اللقطات الخام وأسلّم الفيديو جاهزًا للنشر: القصة، والإيقاع، والخرائط، والألوان، والصوت. أعمل عن بُعد من مصر، وخلفي أكثر من 3 سنوات و200 مشروع و30 عميلًا. وفي تلاوات القرآن أعمل على هندسة الصوت، وعلى المونتاج وتزامن الآيات مع القارئ." data-en="No need to split a video between three people and coordinate them. I take the raw footage and hand back a video ready to publish: story, pace, maps, color and sound. I work remotely from Egypt, with more than 3 years, 200 projects and 30 clients behind me. For Quran recitations I do the audio engineering, and the edit with verses timed to the reciter."></p>
+    <dl id="credits"></dl>
+    <p class="tools" dir="ltr">Premiere Pro, After Effects, DaVinci Resolve, Audition, FL Studio, iZotope, Higgsfield, HeyGen</p>
+  </div>
+</section>
+
+<section id="cost" aria-labelledby="hk">
+  <h2 id="hk" data-ar="كم يأخذ منك المونتاج الآن؟" data-en="What does editing take from you now?"></h2>
+  <div class="ask">
+    <label><span data-ar="فيديوهات في الشهر" data-en="Videos a month"></span><output id="ov"></output><input id="iv" type="range" min="1" max="20" value="4"></label>
+    <label><span data-ar="ساعات المونتاج للفيديو الواحد، عليك أو على فريقك" data-en="Editing hours per video, yours or your team's"></span><output id="oh"></output><input id="ih" type="range" min="1" max="60" value="10"></label>
+  </div>
+  <div class="sum" aria-live="polite">
+    <p class="year"><b id="hrs"></b> <span id="hrsw"></span></p>
+    <p id="days"></p>
+    <p data-ar="التصوير وملاحظاتك سيبقيان عليك. الباقي عليّ." data-en="Filming and your notes stay with you. The rest is on me."></p>
+    <a class="wa btn" data-msg="cost" target="_blank" rel="noopener" data-ar="ابعت لي هذه الأرقام على واتساب" data-en="Send me these numbers on WhatsApp"></a>
+  </div>
+</section>
+
+</main>
+<footer id="contact">
+  <a class="wa big" target="_blank" rel="noopener" data-ar="كلّمني على واتساب" data-en="Message me on WhatsApp"></a>
+  <p data-ar="ابدأ بفيديو واحد واحكم بنفسك. ابعت لي نوع المحتوى والمدة المتوقعة وموعد التسليم." data-en="Start with one video and judge for yourself. Send me the type of content, its rough length and your deadline."></p>
+</footer>
+
+<dialog id="player">
+  <video controls playsinline></video>
+  <div class="info"><div><h3></h3><p></p></div><a class="wa btn" data-msg="like" target="_blank" rel="noopener" data-ar="أريد عملًا مثل هذا" data-en="I want one like this"></a><a id="full" target="_blank" rel="noopener" data-ar="الحلقة كاملة على يوتيوب" data-en="Full episode on YouTube"></a><button type="button" id="close" data-ar="إغلاق" data-en="Close"></button></div>
+</dialog>
+<script src="timeline.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
