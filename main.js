@@ -6,7 +6,9 @@ const t=o=>o[L];
 // Phones and slow or data-saving connections get the smaller files in media/s.
 const net=navigator.connection||{},phone=Math.min(screen.width,screen.height)<=500;
 const light=phone||net.saveData||(net.downlink&&net.downlink<3)||/2g|3g/.test(net.effectiveType||'');
-const src=f=>`media/${light?'s/':''}${f}.mp4`;
+// Cloudflare Pages ignores range requests, which iPhones need for video, so there the videos come from GitHub Pages.
+const vids=location.hostname.endsWith('.pages.dev')?'https://ahmedmahmoud05.github.io/ahmed-nasser/media/':'media/';
+const src=f=>`${vids}${light?'s/':''}${f}.mp4`;
 
 // k: t = travel, a = ads, q = Quran. Each language: title, what it is, what Ahmed did.
 const works={
@@ -59,7 +61,7 @@ function fit(grow){
  });
 }
 
-const tile=([id,w])=>{const[a,b,c]=t(w);return`<button type="button" class="cut ${w.c}" data-id="${id}" data-k="${w.k}"><img src="media/${id}.jpg" alt="" loading="lazy"><video data-src="media/loop-${id}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span><strong>${a}</strong><small>${b}</small>${c?`<small>${c}</small>`:''}</span></button>`};
+const tile=([id,w])=>{const[a,b,c]=t(w);return`<button type="button" class="cut ${w.c}" data-id="${id}" data-k="${w.k}"><img src="media/${id}.jpg" alt="" loading="lazy"><video data-src="${vids}loop-${id}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span><strong>${a}</strong><small>${b}</small>${c?`<small>${c}</small>`:''}</span></button>`};
 
 // Each WhatsApp link opens with a message that already says where the visitor came from.
 let shown='';
@@ -99,7 +101,7 @@ function draw(grow){
 }
 
 // Opening
-const hero=$('#hero');hero.src=phone&&innerHeight>innerWidth?'media/s/hero-tall.mp4':src('hero');let last=-1;
+const hero=$('#hero');hero.src=phone&&innerHeight>innerWidth?vids+'s/hero-tall.mp4':src('hero');let last=-1;
 function label(){
  let s=hero.currentTime,i=0;while(i<reel.length-1&&s>=reel[i][0])s-=reel[i++][0];
  if(i===last)return;last=i;const[,a,e,id]=reel[i];
