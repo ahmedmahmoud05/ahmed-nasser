@@ -106,6 +106,13 @@ td a{text-decoration-thickness:1px;text-underline-offset:5px}td a:hover{color:va
 .notes dl{grid-auto-flow:column;grid-template:auto auto/repeat(4,1fr);gap:2px 24px;margin:22px 0 0}
 .notes dt{text-align:start;font-weight:700;font-size:19px;border-top:3px solid var(--land);padding-top:12px}.notes dd{font-weight:400}
 
+#said{padding:clamp(48px,7vw,104px) var(--pad)}
+#said>p{margin-top:16px;font-size:19px}
+#shots{columns:3;column-gap:clamp(12px,1.4vw,22px);margin-top:clamp(28px,4vw,52px)}
+#shots figure{margin:0 0 clamp(12px,1.4vw,22px);break-inside:avoid}
+#shots img{width:100%;height:auto}
+#shots figcaption{padding-top:8px;font-size:16px;line-height:1.5}
+
 #cost{background:var(--ice);color:var(--ink);padding:clamp(48px,7vw,104px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,44px) clamp(28px,5vw,88px);align-items:start}
 #cost h2{grid-column:1/-1}
 .ask{display:grid;gap:34px;padding-top:10px}
@@ -146,9 +153,11 @@ dialog video{flex:1;min-height:0;width:100%}
 .info div{margin-inline-end:auto}.info p{font-size:16px}
 #close{font-weight:700;padding:8px 0}
 
+@media(max-width:1000px){#shots{columns:2}}
 @media(max-width:760px){
+ #shots{columns:1}
  nav{gap:16px;font-size:16px;padding-top:12px}
- nav a[href="#maps"],nav a[href="#channel"],nav a[href="#inside"]{display:none}
+ nav a[href="#said"],nav a[href="#maps"],nav a[href="#channel"],nav a[href="#inside"]{display:none}
  .top,#cost{grid-template-columns:minmax(0,1fr)}
  .tl{height:400px}.open{flex-direction:column;align-items:flex-start;bottom:4%;max-width:88%}.open p{font-size:16px}
  .notes dl{grid:none;grid-template-columns:auto minmax(0,1fr);gap:0 18px}.notes dt,.notes dd{border-top:1px solid #ffffff40;padding:12px 0;font-size:17px}

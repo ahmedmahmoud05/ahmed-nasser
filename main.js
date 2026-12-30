@@ -83,6 +83,24 @@ function cost(){
 }
 $('#iv').oninput=$('#ih').oninput=()=>{cost();links()};
 
+// Client messages, cropped so no name, photo or link is left. File, words, translation.
+const said=[
+ ['trust','بس شكرًا. أنا مبسوطة منك إنك تنتبه وراي وتراجع. يعني الحمد لله اخترت الشخص اللي أثق وأعتمد عليه دايم','Thank you. I’m happy that you look out for me and double-check. Thank God I chose someone I can always trust and rely on.'],
+ ['approved','أحمد، تم اعتماد الفيديو. برافو عليك. ما عندهم أي تعليق، أول مرة','Ahmed, the video is approved. Bravo. They have no comments, for the first time.'],
+ ['minute','في الحقيقة رائع جدًا جدًا، شكرًا لكل دقيقة بذلت فيها إنجاز العمل','Truly wonderful. Thank you for every minute you put into this work.'],
+ ['rahib','وعليكم السلام. والله رهيب، سلمت. يعطيك العافية ما قصرت','Honestly amazing, bless you. Thank you, you went all out.'],
+ ['episode2','الناس أكلتني اليومين دول، كلهم بيسألوا عن الحلقة الثانية، والسبب إبداعك فيه، خلاهم يتشوقوا يشوفوا اللي بعده','People won’t leave me alone these days. They all ask about episode two, and the reason is your creativity. It made them eager to see the next one.'],
+ ['fast','ما شاء الله عليك. بيعجبني فيك استجابتك، وتعديلاتك سريعة. اعتبرها ممتاز، وإن شاء الله ما في ملاحظات. راح أشوفها كمان مرة وأتأكد من كل شيء وأديك خبر','I like how responsive you are, and your revisions are fast. Consider it excellent, hopefully no notes. I’ll watch it once more, check everything and let you know.'],
+ ['podcast','للأمانة الكل يمدح تطور المونتاج للبودكاست ويقولوا أفضل كما أفضل. الحمد لله مبسوطة بالنتيجة','Honestly, everyone praises how the podcast’s editing has improved, and says it keeps getting better. I’m happy with the result.'],
+ ['kafu','كفو ورهيب وممتاز. يعطيك العافية','Well done, amazing, excellent. Thank you.'],
+ ['happy','أنا فرحان. جميل جدًا','I’m so happy. Very beautiful.'],
+ ['results','الحمد لله، بركات الله ثم بركاتك. يعطيك العافية. النتايج دي تعطينا دفعة لقدام نشتغل على نفس الرتم وأفضل إن شاء الله','Thanks to God, then to you. These results push us to keep working at the same pace, and better.'],
+ ['coach','تسلم إيدك والله، شغل عظمة. شوفتهم كدا بسرعة، بس حقيقي تسلم إيدك. أنا بس من بدري وأنا برا، فهراجع عليهم تاني كدا. بس حقيقي تسلم إيدك، شغل حلو','Bless your hands, superb work. I only saw them quickly, but really, well done. I’ve been out since early, so I’ll go over them again. Really, well done, lovely work.'],
+ ['brother','أهلًا أخي، نعم الفيديو رائع، أرسلته للعميل ولننتظر رأيه',''],
+ ['wow','واو واو واو','' ],
+ ['excellent','تو سمعتها وشفتها، ممتازة. يعطيك ألف عافية','Just listened to it and watched it, excellent. A thousand thanks.'],
+];
+const saidH={approved:662,brother:202,coach:604,episode2:294,excellent:166,fast:512,happy:184,kafu:230,minute:174,podcast:268,rahib:322,results:514,trust:350,wow:184};
 let filter='',mapNow=0;
 function draw(grow){
  const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';
@@ -97,6 +115,7 @@ function draw(grow){
  $('#maplist').innerHTML=maps.map((m,i)=>`<button type="button" data-map="${i}" aria-pressed="${i===mapNow}">${L==='ar'?m[1]:m[2]}</button>`).join('');
  $('#eps').innerHTML=eps.map(([y,a,e,d,v])=>`<tr><td><a href="https://youtu.be/${y}" target="_blank" rel="noopener">${L==='ar'?a:e}</a></td><td>${d}</td><td>${v}</td></tr>`).join('');
  $('#credits').innerHTML=jobs.map(j=>{const[r,n,d]=L==='ar'?j.slice(0,3):j.slice(3),x=j[L==='ar'?6:7];return`<dt>${r}</dt><dd>${n}${x?`<small>${x}</small>`:''}<small>${d}</small></dd>`}).join('');
+ $('#shots').innerHTML=said.map(([f,ar,en])=>`<figure><img src="media/said/${f}.jpg" width="1080" height="${saidH[f]}" loading="lazy" alt="${L==='ar'?ar:en?'Client message in Arabic':f==='wow'?'wow wow wow':'Hello brother, yes, the video is great. I forwarded it to the client, let’s see the feedback.'}">${L==='en'&&en?`<figcaption>${en}</figcaption>`:''}</figure>`).join('');
  setFilter(filter);watch();last=-1;label();pauseLabel();fit(grow);
 }
 
