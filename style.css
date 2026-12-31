@@ -144,6 +144,8 @@ footer{padding:clamp(56px,9vw,140px) var(--pad)}
 .big{display:inline-block;font-weight:700;font-size:clamp(38px,8.2vw,124px);line-height:1.35;text-decoration-thickness:.05em;text-underline-offset:.2em;text-decoration-color:var(--land)}
 .big:hover{text-decoration-color:#fff}
 footer p{margin-top:16px;font-size:19px;max-width:62ch}
+.social{display:flex;flex-wrap:wrap;gap:6px 32px}footer .social{margin-top:32px}
+.social a{font-weight:700;padding:8px 0;text-decoration:underline;text-decoration-color:var(--land);text-decoration-thickness:3px;text-underline-offset:8px}footer .social a:hover{text-decoration-color:#fff;text-underline-offset:8px}
 
 dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
 dialog[open]{display:flex;flex-direction:column}
