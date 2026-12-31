@@ -138,7 +138,7 @@ td a{text-decoration-thickness:1px;text-underline-offset:5px}td a:hover{color:va
 .who .pin:before{background:var(--ink)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:38px 0 34px}
 dt{text-align:end}dd{font-weight:700;line-height:1.5}dd small{display:block;font-weight:400;font-size:15px}
-.bio .tools{font-size:16px;text-align:start}[dir=rtl] .bio .tools{text-align:right}
+.bio .gear{font-size:16px}.bio .tools{font-size:16px;text-align:start}[dir=rtl] .bio .tools{text-align:right}
 
 footer{padding:clamp(56px,9vw,140px) var(--pad)}
 .big{display:inline-block;font-weight:700;font-size:clamp(38px,8.2vw,124px);line-height:1.35;text-decoration-thickness:.05em;text-underline-offset:.2em;text-decoration-color:var(--land)}
